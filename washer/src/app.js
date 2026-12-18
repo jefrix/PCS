@@ -193,11 +193,11 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='hourForm'){const v=$('#hourIn').value;if(v===''||isNaN(+v)||+v<0){toast('Enter the reading from the hour meter, such as 412.5');return;}Store.setHours(S.machine,+v);renderMaint();toast('Hour meter saved');}
  if(f.id==='logForm'){const task=$('#logTask').value,it=SCHEDULE.flatMap(g=>g.items).find(i=>i.id===task);const row={machine:S.machine,task,label:it?it.t:'Other service',date:$('#logDate').value||today(),hours:$('#logHours').value,by:$('#logBy').value.trim(),notes:$('#logNotes').value.trim()};Store.addLog(row);f.reset();$('#logDate').value=today();toast('Service logged');}
 });
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['view','troubleshoot','parts','tools','maintenance','specs'].includes(h)&&h!==S.tab)setTab(h);});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['view','troubleshoot','wiring','parts','tools','maintenance','specs'].includes(h)&&h!==S.tab)setTab(h);});
 try{const qm=new URLSearchParams(location.search).get('m');if(qm&&MACHINES[qm]){S.machine=qm;LS.set('machine',qm);}}catch(e){}
 Store.loadLocal();renderPlate();
 $('#sceneTabs').innerHTML=SCENES.map(s=>`<button class="chip" data-scene="${s[0]}" aria-pressed="${s[0]==='machine'}">${s[1]}</button>`).join('');
 $('#logDate').value=today();
-const h0=location.hash.slice(1);setTab(['view','troubleshoot','parts','tools','maintenance','specs'].includes(h0)?h0:'view');
+const h0=location.hash.slice(1);setTab(['view','troubleshoot','wiring','parts','tools','maintenance','specs'].includes(h0)?h0:'view');
 Store.init();
 window.__viewer=()=>viewer;
