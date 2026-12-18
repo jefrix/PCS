@@ -9,7 +9,7 @@
  <div class="stats" id="stats"></div>
 </div></header>
 <nav class="tabs gut" aria-label="Sections"><div>
- <a href="#view" data-t="view">Exploded view</a><a href="#troubleshoot" data-t="troubleshoot">Troubleshoot</a><a href="#parts" data-t="parts">Parts</a><a href="#tools" data-t="tools">Tools</a><a href="#maintenance" data-t="maintenance">Maintenance</a><a href="#specs" data-t="specs">Specs and manual errors</a>
+ <a href="#view" data-t="view">Exploded view</a><a href="#troubleshoot" data-t="troubleshoot">Troubleshoot</a><a href="#wiring" data-t="wiring">Burner wiring</a><a href="#parts" data-t="parts">Parts</a><a href="#tools" data-t="tools">Tools</a><a href="#maintenance" data-t="maintenance">Maintenance</a><a href="#specs" data-t="specs">Specs and manual errors</a>
 </div></nav>
 <main class="gut">
 <section id="tab-view"><div class="bench"><div style="min-width:0">
@@ -28,6 +28,28 @@
 <section id="tab-troubleshoot" hidden><div class="tshoot">
   <div class="finder"><label class="lab" for="tq">What is the machine doing?</label><input id="tq" type="search" placeholder="Smoke, knocking, no heat, nozzle" style="margin-top:4px"><div id="symList" class="symlist"></div></div>
   <div class="diag" id="diag"></div></div></section>
+<section id="tab-wiring" hidden>
+<div class="w-head"><div><h2>Burner wiring</h2><p class="mute w-lede">8405HNL, schematic ES-03151 (manual p.14), with the connectors as photographed. Tap a wire end to pick it up, then tap a free slot to land it. Correct wiring runs the fan and spark whenever the burner switch is on, and opens the fuel valve only while the trigger is squeezed.</p></div></div>
+<div class="w-row"><span class="lab">Wiring</span><button id="wFound" type="button">As found</button><button id="wGood" type="button">Correct wiring</button><button id="wClear" type="button">Unplug all</button><button id="wUndo" type="button">Undo</button></div>
+<div class="w-row" id="wTog"><span class="lab">Machine</span></div>
+<div class="w-chips" id="wStat" aria-live="polite"></div>
+<div class="w-selbar"><p id="wSel">Tap a wire end to pick it up.</p><button id="wUnplug" type="button">Unplug selected</button></div>
+<div class="w-boxes">
+<figure><figcaption>Control box</figcaption><svg class="box" id="wSvgC" viewBox="0 0 600 500" role="group" aria-label="Control box wiring"></svg></figure>
+<figure><figcaption>Burner junction box</figcaption><svg class="box" id="wSvgB" viewBox="0 0 600 500" role="group" aria-label="Burner box wiring"></svg></figure>
+</div>
+<div class="w-diag">
+<div><h3>What this wiring does</h3><ul id="wMsgs"></ul></div>
+<div><h3>Trigger test</h3><div class="w-scroll"><table id="wTT"></table></div><p class="mute" style="font-size:.88rem;margin:8px 0 0">Engine running, temp control calling for heat. Red marks a result that differs from the schematic.</p></div>
+</div>
+<div class="w-notes"><h3>Assumptions to check on the machine</h3><ul>
+<li>"As found" is rebuilt from the December 2026 photos: cord white, cord brown and a jumper share the 3-port push-in, and purple sits in the 5-lever WAGO with the motor and igniter reds. Confirm it before you trust it.</li>
+<li>The four cord conductors are assigned as white = 12 V feed from relay 87, brown = switched wire to the fuel valve, yellow = ground, red = spare. Meter readings decide the real ones, so re-land them to match.</li>
+<li>Connector types and port counts are approximated from the photos.</li>
+<li>The pressure switch connects C to NO when the pump makes pressure with the trigger squeezed, and rests on NC otherwise.</li>
+<li>The igniter is the constant-duty 12 VDC Custom Coils unit fitted to this burner, so there's no ignitor timer or cad cell as drawn on the schematic.</li>
+</ul></div>
+</section>
 <section id="tab-parts" hidden><div class="parts-grid"><div style="min-width:0">
    <div class="toolbar"><input id="pq" type="search" placeholder="Search part number or description" aria-label="Search parts"><select id="asmSel" aria-label="Assembly"></select><span class="mute" id="partCount" style="font-size:.88rem;font-variant-numeric:tabular-nums"></span></div>
    <div class="toolbar" id="sysChips"></div>

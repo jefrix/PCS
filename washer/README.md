@@ -6,6 +6,7 @@ Interactive shop reference for two hot-water pressure washers: **5355J** and **8
 
 - **Exploded view:** Three.js models of each whole machine, water pump, oil burner, unloader and trigger gun. Includes an explode slider, running motion, water and fuel flow, and clickable parts.
 - **Troubleshoot:** every symptom table from both manuals, as a checklist. Each cause links to the part in 3D, the procedure and the part number.
+- **Burner wiring:** an 8405HNL wiring simulator built from schematic ES-03151 and the connectors as photographed (relay spades, butt splices, WAGO lever and push-in connectors). Move wire ends, switch the engine, burner switch and trigger, and run a trigger test. It flags a fuel valve that opens without the trigger, shorts, and a reversed motor or igniter. The "As found" preset is rebuilt from the December 2026 photos, and the cord colour roles are assumptions to confirm with a meter.
 - **Parts:** all transcribed rows, kits and tools, with search, filters and a copyable order list.
 - **Tools:** tools and supplies for each machine, with what the manuals list and what the work implies, and a tick list for what the shop has.
 - **Maintenance:** schedule driven by the hour meter, service record, and step-by-step procedures.
@@ -22,7 +23,7 @@ This folder is served at `/washer/` by GitHub Pages from the repository root.
 | `index.html` | The built page |
 | `models/*.glb` | Every scene as GLB, in metres, with a 4 second `Explode` animation |
 | `blender/*.blend` | Each whole machine imported into Blender, with the animation, camera and lights |
-| `src/` | `data.js` parts and specs, `guides.js` troubleshooting and procedures, `model.js` 3D, `app.js` UI |
+| `src/` | `data.js` parts and specs, `guides.js` troubleshooting and procedures, `model.js` 3D, `app.js` UI, `wiring.js` burner wiring simulator |
 | `tools/` | `build.py`, `export_glb.js`, `blender_scene.py`, plus checks: `check.js` and `verify_parts.py` |
 
 ## Rebuild

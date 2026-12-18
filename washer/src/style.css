@@ -194,3 +194,54 @@ form.log .wide{grid-column:1/-1}
  .bln.pill{font-size:.64rem}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* burner wiring simulator (8405HNL, schematic ES-03151) */
+#tab-wiring{padding-block:18px 8px}
+#tab-wiring .w-head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+#tab-wiring .w-lede{margin:4px 0 0;max-width:75ch}
+#tab-wiring .w-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#tab-wiring .w-row>span{min-width:64px}
+#tab-wiring .w-row button,#tab-wiring .w-selbar button{min-height:44px;padding:0 14px;border-radius:3px;border:1px solid var(--line);background:var(--panel);font-size:.95rem}
+#tab-wiring .w-row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tab-wiring button:disabled{opacity:.45;cursor:default}
+#tab-wiring .w-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#tab-wiring .w-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:3px;background:var(--panel);border:1px solid var(--line)}
+#tab-wiring .w-chip span{color:var(--mute)}
+#tab-wiring .w-chip.w-on{border-color:var(--accent)}#tab-wiring .w-chip.w-on span{color:var(--ink)}
+#tab-wiring .w-chip svg path{fill:var(--line)}
+#tab-wiring .w-flame.w-on{background:#2a1205;color:#fff;border-color:#ff7a1a}#tab-wiring .w-flame.w-on svg path{fill:#ff7a1a}#tab-wiring .w-flame.w-on span{color:#ffd0a8}
+#tab-wiring .w-chip.w-bad{border-color:var(--bad);color:var(--bad)}
+#tab-wiring .w-selbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#tab-wiring #wSel{margin:0;flex:1 1 300px;font-weight:600}
+#tab-wiring .w-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+#tab-wiring figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px;min-width:0}
+#tab-wiring figcaption{font:700 1.25rem var(--display);margin:0 0 6px}
+#tab-wiring svg.box{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+#tab-wiring .encl{fill:#1f2023;stroke:#000;stroke-width:2}
+#tab-wiring .dev{fill:#2d2f34;stroke:#50535a}
+#tab-wiring .dt{fill:#ecebe6;font:600 13px var(--body)}
+#tab-wiring .ds{fill:#b7b4ab;font:13px var(--body)}
+#tab-wiring .pl{fill:#c4c1b8;font:13px var(--body)}
+#tab-wiring .tray{fill:#26282c;stroke:#6a6d74;stroke-dasharray:6 5;cursor:pointer}
+#tab-wiring .wo{fill:none;stroke-width:7.5;stroke-linecap:round}
+#tab-wiring .wc{fill:none;stroke-width:4.5;stroke-linecap:round}
+#tab-wiring .glow{fill:none;stroke:#ff3b2f;stroke-opacity:.5;stroke-width:14;stroke-linecap:round}
+#tab-wiring .slot{fill:#0f1012;stroke:#73767d;cursor:pointer}
+#tab-wiring .slot.w-open{stroke:#f07d00;stroke-width:3;fill:#3a2508}
+#tab-wiring .end{stroke-width:2;cursor:pointer}
+#tab-wiring .end.w-sel{stroke:#f07d00;stroke-width:5}
+#tab-wiring .lev{fill:#f07d00}
+#tab-wiring .w-pill.w-hot{fill:#e0342a}#tab-wiring .w-pill.w-gnd{fill:#55585f}#tab-wiring .w-pill.w-open{fill:#33353a}
+#tab-wiring .pt{fill:#fff;font:700 12px var(--body)}
+#tab-wiring .spin{animation:wsp .5s linear infinite}@keyframes wsp{to{transform:rotate(360deg)}}
+#tab-wiring .zap{animation:wfl .16s steps(2) infinite}@keyframes wfl{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){#tab-wiring .spin,#tab-wiring .zap{animation:none}}
+#tab-wiring .w-diag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:24px}
+#tab-wiring #wMsgs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+#tab-wiring #wMsgs li{padding:10px 12px;border-radius:3px;background:var(--panel);border-left:6px solid var(--line)}
+#tab-wiring #wMsgs li.w-bad{border-left-color:var(--bad)}#tab-wiring #wMsgs li.w-warn{border-left-color:var(--warn)}#tab-wiring #wMsgs li.w-good{border-left-color:var(--ok)}#tab-wiring #wMsgs li.w-hint{margin-left:18px}
+#tab-wiring .w-scroll{overflow-x:auto;margin-top:8px}
+#tab-wiring table{border-collapse:collapse;width:100%;background:var(--panel)}
+#tab-wiring th,#tab-wiring td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+#tab-wiring td.w-on{font-weight:700}#tab-wiring td.w-x{color:var(--bad);font-weight:800}
+#tab-wiring .w-notes{margin-top:24px}#tab-wiring .w-notes ul{margin:8px 0 0;padding-left:20px;max-width:85ch;color:var(--mute)}#tab-wiring .w-notes li{margin-bottom:6px}
